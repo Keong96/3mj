@@ -1,0 +1,13 @@
+{
+  "name": "mahjong-engine",
+  "version": "1.0.0",
+  "description": "Malaysia 3P Mahjong Engine",
+  "main": "server.js",
+  "dependencies": {
+    "pg": "^8.11.0",
+    "uuid": "^9.0.0",
+    "ws": "^8.21.0"
+  },
+  "author": "",
+  "license": "ISC"
+}

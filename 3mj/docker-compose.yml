@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  mahjong_server:
+    build: .
+    container_name: mahjong_engine
+    restart: always
+    ports:
+      - "3001:3000" # 将服务器的 3000 映射到宿主机的 3001，避开牛牛的 3000
+    environment:
+      - DB_USER=mj_user
+      - DB_HOST=mahjong_postgres
+      - DB_NAME=mahjong_db
+      - DB_PASSWORD=mj_password
+      - DB_PORT=5432
+    depends_on:
+      - mahjong_postgres
+
+  mahjong_postgres:
+    image: postgres:15-alpine
+    container_name: mahjong_postgres
+    restart: always
+    ports:
+      - "5433:5432" # 将 DB 的 5432 映射到宿主机的 5433，避开牛牛的 5432
+    environment:
+      - POSTGRES_USER=mj_user
+      - POSTGRES_PASSWORD=mj_password
+      - POSTGRES_DB=mahjong_db
+    volumes:
+      - mahjong_db_data:/var/lib/postgresql/data
+
+volumes:
+  mahjong_db_data:
